@@ -1,17 +1,21 @@
 import type { Page, Locator } from '@playwright/test';
+import { BasePage } from './BasePage'
 
-export class LoginPage{
+export class LoginPage extends BasePage {
     private readonly inputUsername: Locator;
     private readonly inputPassword: Locator;
     private readonly buttonLogin: Locator;
-    readonly title = this.page.locator('[data-test="title"]');
-    readonly error = this.page.locator('[data-test="error"]');
+    readonly title: Locator;
+    readonly error: Locator;
 
+    constructor(page: Page) {
+        super(page);
 
-    constructor(public readonly page: Page) {
         this.inputUsername = this.page.locator('[data-test="username"]');
         this.inputPassword = this.page.locator('[data-test="password"]');
         this.buttonLogin = this.page.locator('[data-test="login-button"]');
+        this.title = this.page.locator('[data-test="title"]');
+        this.error = this.page.locator('[data-test="error"]');
     };
 
     async goto() {
@@ -23,5 +27,4 @@ export class LoginPage{
         await this.inputPassword.fill(password);
         await this.buttonLogin.click();
     }
-};
-
+}

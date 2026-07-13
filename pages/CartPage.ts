@@ -1,10 +1,12 @@
 import type { Page, Locator } from '@playwright/test';
+import { BasePage } from './BasePage'
 
-export class CartPage {
+export class CartPage extends BasePage {
     readonly inventoryItem: Locator;
     readonly buttonCheckout: Locator;
     
-    constructor(public readonly page: Page){
+    constructor(page: Page){
+        super(page)
         this.inventoryItem = this.page.locator('[data-test="inventory-item"]');
         this.buttonCheckout = this.page.locator('[data-test="checkout"]');
     };
@@ -12,4 +14,4 @@ export class CartPage {
     async goToCheckout(){
        await this.buttonCheckout.click();
     };
-};
+}
