@@ -6,18 +6,18 @@ test.beforeEach(async ({loginPage}) => {
 });
 
 test('Adiciona produto no carrinho', async ({inventoryPage}) => {
-    await inventoryPage.addProductToCart();
+    await inventoryPage.addProductToCart("sauce-labs-bike-light");
     await expect(inventoryPage.cartBadge).toHaveText('1');
 });
 
 test('Adiciona produto e remove do carrinho', async  ({inventoryPage}) => {
-    await inventoryPage.addProductToCart();
-    await inventoryPage.removeProductFromCart();
+    await inventoryPage.addProductToCart("sauce-labs-bike-light");
+    await inventoryPage.removeProductFromCart("sauce-labs-bike-light");
     await expect(inventoryPage.cartBadge).toBeHidden();
 });
 
 test('Adiciona produto no carrinho e acessa a página', async ({inventoryPage, cartPage}) => {
-    await inventoryPage.addProductToCart();
+    await inventoryPage.addProductToCart("sauce-labs-bike-light");
     await inventoryPage.goToCart();
     await expect(cartPage.inventoryItem).toBeVisible();
 });

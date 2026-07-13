@@ -8,7 +8,6 @@ export class LoginPage extends BasePage {
     readonly title: Locator;
     readonly error: Locator;
 
-
     constructor(page: Page) {
         super(page);
 
