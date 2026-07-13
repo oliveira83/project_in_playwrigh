@@ -1,6 +1,7 @@
 import type { Page, Locator } from '@playwright/test';
+import { BasePage } from './BasePage'
 
-export class CheckoutPage {
+export class CheckoutPage extends BasePage {
     private readonly inputFirstName: Locator;
     private readonly inputLastName: Locator;
     private readonly inputZipCode: Locator;
@@ -9,7 +10,9 @@ export class CheckoutPage {
     readonly titleOverview: Locator;
     readonly headerSuccessMessage = this.page.locator('[data-test="complete-header"]');
 
-    constructor(public readonly page: Page){
+    constructor(page: Page){
+        super(page);
+
         this.inputFirstName = this.page.locator('[data-test="firstName"]');
         this.inputLastName = this.page.locator('[data-test="lastName"]');
         this.inputZipCode = this.page.locator('[data-test="postalCode"]');
@@ -31,4 +34,4 @@ export class CheckoutPage {
     async goToCheckoutComplete(){
         await this.buttonFinish.click();
     };
-};
+}
