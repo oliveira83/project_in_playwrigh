@@ -1,29 +1,33 @@
-import type { Page, Locator } from '@playwright/test';
+import { Page, Locator, expect } from '@playwright/test';
+import { Product } from '../test-data/products';
 import { BasePage } from './BasePage'
 
-export class InventoryPage extends BasePage {
-    readonly cartBadge: Locator;
 
+export class InventoryPage extends BasePage {
+
+    readonly title: Locator;
 
     constructor(page: Page) {
         super(page);
 
-        this.cartBadge =this.page.locator('[data-test="shopping-cart-badge"]');
+        this.title = this.page.locator('[data-test="title"]');
+
     };
 
-    async addProductToCart(productName: string){
-      const buttonAddToCart = this.page.locator(`[data-test="add-to-cart-${productName}"]`);
-     
+    async addProductToCart(product: Product): Promise<void> {
+      const buttonAddToCart = this.page.locator(`[data-test="add-to-cart-${product.id}"]`);
+      
       await buttonAddToCart.click();
+      
     };
 
-    async removeProductFromCart(productName: string){
-      const buttonRemoveFromCart = this.page.locator(`[data-test="remove-${productName}"]`);
+    async removeProductFromCart(product: Product): Promise<void> {
+      const buttonRemoveFromCart = this.page.locator(`[data-test="remove-${product.id}"]`);
      
       await buttonRemoveFromCart.click();
     };
 
-    async goToCart(){
-     await this.cartBadge.click()
-    };
+    async goto(): Promise<void> {
+      await super.goto('/inventory.html');
+  }
 }

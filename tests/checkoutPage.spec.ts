@@ -1,12 +1,14 @@
-import { test, expect } from '../fixtures/login.fixture';
+import { test, expect } from '../fixtures/test.fixture';
+import { getProduct } from '../test-data/products'
+import { customers } from '../test-data/customers'
 
 
-test('Fluxo de compra de produto', async ({loginPage, inventoryPage, checkoutPage, cartPage }) => {
-    await loginPage.login('standard_user', 'secret_sauce');
-    await inventoryPage.addProductToCart("sauce-labs-backpack");
-    await inventoryPage.goToCart();
+test('Fluxo de compra de produto', async ({ inventoryPage, checkoutPage, cartPage, header }) => {
+    await inventoryPage.goto();
+    await inventoryPage.addProductToCart(getProduct('backpack'));
+    await header.goToCart();
     await cartPage.goToCheckout();
-    await checkoutPage.fillYourInformation('Teste', 'QA', '1700000');
+    await checkoutPage.fillYourInformation(customers.standard);
     
     await checkoutPage.goToStepCheckoutOverview();
     await expect(checkoutPage.titleOverview).toHaveText('Checkout: Overview');

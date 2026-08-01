@@ -1,5 +1,7 @@
 import type { Page, Locator } from '@playwright/test';
+import { Customer } from '../test-data/customers';
 import { BasePage } from './BasePage'
+
 
 export class CheckoutPage extends BasePage {
     private readonly inputFirstName: Locator;
@@ -21,17 +23,21 @@ export class CheckoutPage extends BasePage {
         this.buttonFinish = this.page.locator('[data-test="finish"]');
     };
 
-    async fillYourInformation(firstName: string, lastName: string, zipCode: string){
-        await this.inputFirstName.fill(firstName);
-        await this.inputLastName.fill(lastName);
-        await this.inputZipCode.fill(zipCode);
+    async fillYourInformation(customer: Customer): Promise<void>{
+        await this.inputFirstName.fill(customer.firstName);
+        await this.inputLastName.fill(customer.lastName);
+        await this.inputZipCode.fill(customer.zipCode);
     };
 
-    async goToStepCheckoutOverview(){
+    async goToStepCheckoutOverview(): Promise<void> {
         await this.buttonContinue.click();
     };
 
-    async goToCheckoutComplete(){
+    async goToCheckoutComplete(): Promise<void> {
         await this.buttonFinish.click();
     };
+
+    async goto(): Promise<void> {
+       await super.goto('/checkout-step-one.html')
+    }
 }
