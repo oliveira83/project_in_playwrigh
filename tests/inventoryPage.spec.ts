@@ -13,7 +13,6 @@ test('Adiciona produto no carrinho', async ({inventoryPage, header}) => {
 test('Adiciona produto e remove do carrinho', async  ({inventoryPage, cartPage}) => {
     await inventoryPage.addProductToCart(products.backpack);
     await inventoryPage.removeProductFromCart(products.backpack);
-    // await expect(cartPage.inventoryItem).toBeHidden();
 });
 
 test('Adiciona produto no carrinho e acessa a página', async ({inventoryPage, cartPage, header}) => {
