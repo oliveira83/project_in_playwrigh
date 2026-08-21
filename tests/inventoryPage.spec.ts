@@ -1,7 +1,11 @@
 import { test, expect } from '../fixtures/test.fixture';
 import { products } from '../test-data/products'
 
-test.beforeEach(async ({ inventoryPage }) => {
+test.beforeEach(async ({ inventoryPage, page }) => {
+    await page.route('**/sauce-backpack-*.jpg', async route => {
+        await route.abort();
+    });
+
     await inventoryPage.goto();
 });
 
@@ -13,7 +17,6 @@ test('Adiciona produto no carrinho', async ({inventoryPage, header}) => {
 test('Adiciona produto e remove do carrinho', async  ({inventoryPage, cartPage}) => {
     await inventoryPage.addProductToCart(products.backpack);
     await inventoryPage.removeProductFromCart(products.backpack);
-    // await expect(cartPage.inventoryItem).toBeHidden();
 });
 
 test('Adiciona produto no carrinho e acessa a página', async ({inventoryPage, cartPage, header}) => {

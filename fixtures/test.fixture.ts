@@ -4,7 +4,6 @@ import { CartPage } from '../pages/CartPage';
 import { InventoryPage} from '../pages/InventoryPage';
 import { CheckoutPage } from '../pages/CheckoutPage';
 import { Header } from '../components/Header';
-import { userInfo } from 'os';
 
 
 type MyFixtures = { 
