@@ -28,6 +28,8 @@ export class InventoryPage extends BasePage {
     };
 
     async goto(): Promise<void> {
+      
       await super.goto('/inventory.html');
   }
 }
+      

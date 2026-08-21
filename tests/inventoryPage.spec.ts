@@ -1,7 +1,11 @@
 import { test, expect } from '../fixtures/test.fixture';
 import { products } from '../test-data/products'
 
-test.beforeEach(async ({ inventoryPage }) => {
+test.beforeEach(async ({ inventoryPage, page }) => {
+    await page.route('**/sauce-backpack-*.jpg', async route => {
+        await route.abort();
+    });
+
     await inventoryPage.goto();
 });
 

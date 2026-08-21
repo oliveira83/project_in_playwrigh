@@ -17,3 +17,6 @@ export const userPayload = {
     }
 }as const satisfies Record<string, UserPayload>;
 
+export type CreatedUser = UserPayload & {
+    id: number;
+}
